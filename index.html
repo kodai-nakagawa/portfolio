@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kodai Nakagawa</title>
+<meta name="description" content="Kodai Nakagawa, architectural designer. Wire constructions of mathematical surfaces and honeycombs, and works in bamboo, timber and concrete.">
+<meta property="og:title" content="Kodai Nakagawa">
+<meta property="og:type" content="website">
+<style>
+@font-face { font-family: Jost; src: url(fonts/jost-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans JP Site"; src: url(fonts/noto-sans-jp-400.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --left: 32.5vw;   /* 右の写真の列が始まる位置 */
+  --side: 24px;     /* 画面の端の余白 */
+  --gap: 48px;      /* 写真と写真の間 */
+  --work: 34vh;     /* 作品と作品の間 */
+  --ink: #231f20;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: #fff; color: var(--ink);
+  font: 13px/1.45 Jost, "Noto Sans JP Site", "Noto Sans JP", "Hiragino Sans", sans-serif;
+}
+h1, h2, p { margin: 0; font: inherit; }
+
+/* 左上の名前：ずっと固定 */
+h1 { position: fixed; top: 0; left: 0; z-index: 1; width: var(--left); padding: 20px var(--side) 16px; background: #fff; }
+
+/* 1作品 = 1つの section。左の作品名は、その作品の写真が続く間だけ固定される */
+section {
+  display: grid; grid-template-columns: var(--left) minmax(0, 1fr);
+  padding: 24px var(--side) 0 0; margin-bottom: var(--work);
+}
+aside { position: sticky; top: 72px; margin-top: 48px; align-self: start; padding: 0 32px 0 var(--side); }
+h2 { text-wrap: balance; font-size: 22px; line-height: 1.25; max-width: 15em; margin-bottom: 16px; }
+
+a { color: inherit; text-decoration: underline 1px #b5b2b3; text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+h1 a { text-decoration: none; }
+h1 a:hover { text-decoration: underline 1px; }
+
+.links { white-space: nowrap; }
+
+.label { margin-top: 12px; color: #757172; }
+
+figure { position: relative; width: fit-content; max-width: 100%; margin: 0 0 var(--gap); }
+img {
+  display: block; aspect-ratio: var(--r); height: auto; background: #f1f1f1;
+  width: min(100vw - var(--left) - var(--side), 88vh * (var(--r)));
+}
+/* 同じ比率の写真2枚を横に並べる。2枚で右の列の幅にそろう */
+.pair { display: flex; }
+.pair figure + figure { margin-left: -0.5px; }  /* 継ぎ目に細い白線が出るのを防ぐ */
+.pair img { width: min((100vw - var(--left) - var(--side)) / 2, 88vh * (var(--r))); }
+aside img { width: min(100%, 280px); }
+figcaption { position: absolute; top: 100%; right: 0; margin-top: 1px; line-height: 1; color: #757172; }
+.profile { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; max-width: 880px; padding-top: 87px; }
+.profile p { font-size: 14px; line-height: 1.6; }
+.profile p[lang=ja] { font-size: 13px; line-height: 1.9; }
+
+/* 末尾のProfile：定位置に来たところでページが終わり、文章は動かない */
+#profile { min-height: 100vh; margin-bottom: 0; align-content: start; }
+#profile aside { position: static; }
+
+@media (max-width: 800px) {
+  :root { --side: 16px; --gap: 40px; --left: 16px; --work: 96px; }
+  .pair img { width: calc((100vw - 2 * var(--side)) / 2); }
+  h1 { position: static; width: auto; padding: 20px var(--side) 0; }
+  section { display: block; padding: 0 var(--side); }
+  aside { position: static; margin: 56px 0 24px; padding: 0; }
+  .profile { grid-template-columns: 1fr; padding-top: 0; }
+  .profile p, .profile p[lang=ja] { margin-top: 0; }
+  #profile { min-height: 0; padding-bottom: 96px; }
+}
+</style>
+</head>
+<body>
+
+<h1><a href="#profile">Kodai Nakagawa <span lang="ja">中川功大</span></a></h1>
+
+<main>
+<!--
+  1作品 = <section> ひとつ。左の作品名とデータが <aside>、右の写真が <figure>。
+  写真を足すときは、画像を images/ に入れ、<figure>〜</figure> をひとかたまり複製して書き換える。
+  - src … ファイル名（半角英数字。大文字と小文字は区別される）
+  - r: … 写真の 横 / 縦 のピクセル数
+  - figcaption … 撮影者。なければ行ごと省く
+-->
+<section id="honeycomb">
+  <aside>
+    <h2>Wire Construction of the Hyperbolic Honeycomb {5,3,4}</h2>
+    <p>2025</p>
+    <p>Stainless-steel wire rope, brass joints</p>
+    <p>Diameter approx. 1 m</p>
+    <p>960 wire ropes, 760 joints</p>
+    <p class="label">Exhibited at:</p>
+    <p>Bridges Conference 2026, Galway <span class="links">(<a href="https://gallery.bridgesmathart.org/exhibitions/bridges-2026-exhibition-of-mathematical-art/kodai-nakagawa-kyoka-uchida-tomohiro-tachi" target="_blank" rel="noopener">Gallery</a>, <a href="https://archive.bridgesmathart.org/2026/bridges2026-467.pdf" target="_blank" rel="noopener">Paper</a>)</span></p>
+    <p>Connecting Artifacts 05, Tokyo (2025)</p>
+    <p class="label">In Collaboration with:</p>
+    <p>Kyoka Uchida</p>
+    <p>Tomohiro Tachi</p>
+  </aside>
+  <div>
+    <figure>
+      <img src="images/honeycomb-01.jpg" style="--r: 1773 / 1773" alt="Sphere of wire seen through a lit window in a concrete wall">
+    </figure>
+
+    <figure>
+      <img src="images/honeycomb-02.jpg" style="--r: 2200 / 1467" alt="Front view of the wire sphere against a white wall">
+      <figcaption>Photo: Choku KIMURA</figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/honeycomb-03.jpg" style="--r: 2200 / 1467" alt="Dense close-up of wire ropes and joints against a dark window" loading="lazy">
+      <figcaption>Photo: Choku KIMURA</figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/honeycomb-04.jpg" style="--r: 2200 / 1467" alt="Thin suspension wires fixed to rows of metal rails" loading="lazy">
+      <figcaption>Photo: Choku KIMURA</figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/honeycomb-05.jpg" style="--r: 2048 / 1365" alt="Close-up of wire ropes and cylindrical steel joints" loading="lazy">
+      <figcaption>Photography by Matthew Jordan Smith</figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/honeycomb-06.jpg" style="--r: 2200 / 1650" alt="The completed wire sphere, filling the frame" loading="lazy">
+    </figure>
+
+    <figure>
+      <img src="images/honeycomb-07.jpg" style="--r: 2200 / 1650" alt="The exhibition room at night, seen from outside" loading="lazy">
+    </figure>
+
+    <figure>
+      <img src="images/honeycomb-08.jpg" style="--r: 2200 / 1650" alt="Hands joining wire components on a table" loading="lazy">
+    </figure>
+
+    <figure>
+      <img src="images/honeycomb-09.jpg" style="--r: 2200 / 1650" alt="Close-up of the edge of the suspended wire model" loading="lazy">
+    </figure>
+
+    <figure>
+      <img src="images/honeycomb-10.jpg" style="--r: 2200 / 1650" alt="The assembled wire model resting between ladder legs" loading="lazy">
+    </figure>
+
+    <figure>
+      <img src="images/honeycomb-11.jpg" style="--r: 1280 / 960" alt="Adjusting the suspended wire sphere" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<section id="16-cell">
+  <aside>
+    <h2>Wire Construction of the 16-cell</h2>
+    <p>2026</p>
+    <p>Stainless-steel wire rope, brass joints</p>
+    <p>20 × 20 × 20 cm</p>
+    <p>6 wire ropes, 8 joints</p>
+  </aside>
+  <div>
+    <figure>
+      <img src="images/16-cell-01.jpg" style="--r: 2200 / 1467" alt="Small model of six wire loops joined at eight points, on white" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<section id="cartesian-grid">
+  <aside>
+    <h2>Wire Construction of the Cartesian Grid</h2>
+    <p>2026</p>
+    <p>Stainless-steel wire rope, brass joints</p>
+    <p>20 × 20 × 20 cm</p>
+    <p>12 wire ropes, 8 joints</p>
+  </aside>
+  <div>
+    <figure>
+      <img src="images/cartesian-grid-01.jpg" style="--r: 2200 / 1467" alt="Small cubic grid of straight wires and eight joints, on white" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<section id="costa">
+  <aside>
+    <h2>Wire Construction of the Costa Surface and a Torus</h2>
+    <p>2022</p>
+    <p>Stainless-steel wire rope, brass joints</p>
+    <p>Costa surface: 70 × 70 × 50 cm, 4 wire ropes, 72 joints</p>
+    <p>Torus: 50 × 20 × 50 cm, 2 wire ropes, 73 joints</p>
+    <p class="label">Exhibited at:</p>
+    <p>Bridges Conference 2023, Halifax <span class="links">(<a href="https://gallery.bridgesmathart.org/exhibitions/2023-bridges-conference/kodai-nakagawa-tomohiro-tachi" target="_blank" rel="noopener">Gallery</a>, <a href="https://archive.bridgesmathart.org/2023/bridges2023-433.pdf" target="_blank" rel="noopener">Paper</a>)</span></p>
+    <p>Connecting Artifacts 02, Tokyo (2022)</p>
+    <p class="label">In Collaboration with:</p>
+    <p>Tomohiro Tachi</p>
+  </aside>
+  <div>
+    <figure>
+      <img src="images/costa-01.jpg" style="--r: 2200 / 1467" alt="The Costa surface and the torus hanging beside a concrete wall, with their shadows" loading="lazy">
+      <figcaption>Photo: Choku KIMURA</figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/costa-02.jpg" style="--r: 1350 / 1800" alt="The torus and its shadow beside a concrete wall" loading="lazy">
+    </figure>
+
+    <figure>
+      <img src="images/costa-03.jpg" style="--r: 2200 / 1650" alt="The Costa surface seen from below, with its shadow" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<section id="boy-surface">
+  <aside>
+    <h2>Wire Construction of the Boy Surface</h2>
+    <p>2026</p>
+    <p>Stainless-steel wire rope, brass joints</p>
+    <p>50 × 50 × 50 cm</p>
+    <p>12 wire ropes, 138 joints</p>
+    <p class="label">Exhibited at:</p>
+    <p>Connecting Artifacts 06, Tokyo (2026)</p>
+    <p class="label">In Collaboration with:</p>
+    <p>Tomohiro Tachi</p>
+  </aside>
+  <div>
+    <figure>
+      <img src="images/boy-surface-01.jpg" style="--r: 1440 / 1800" alt="The Boy surface as a net of wire ropes, standing on a table" loading="lazy">
+    </figure>
+
+    <figure>
+      <img src="images/boy-surface-02.jpg" style="--r: 1440 / 1800" alt="Close view of the wire net" loading="lazy">
+    </figure>
+
+    <figure>
+      <img src="images/boy-surface-03.jpg" style="--r: 1440 / 1800" alt="The wire net from above, with its shadow" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<section id="caustics">
+  <aside>
+    <h2>Caustics – Pattern of Light</h2>
+    <p>2024</p>
+    <p class="label">Exhibited at:</p>
+    <p>Connecting Artifacts 04, Tokyo (2024)</p>
+  </aside>
+  <div>
+    <figure>
+      <img src="images/caustics-01.jpg" style="--r: 1200 / 1800" alt="Curved lines of reflected light on a white surface in the dark" loading="lazy">
+      <figcaption>Photo: Choku KIMURA</figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/caustics-02.jpg" style="--r: 2200 / 1467" alt="Stripes and light reflected on a curved metal surface" loading="lazy">
+      <figcaption>Photo: Choku KIMURA</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="chiasma">
+  <aside>
+    <h2>Chiasma – Hyperbolic Bamboo Shell</h2>
+    <p>2025</p>
+    <p>Bamboo</p>
+    <p>Shimanto River, Hage Shrine, Kochi</p>
+    <p class="label">In Collaboration with:</p>
+    <p>Median Art Team</p>
+  </aside>
+  <div>
+    <div class="pair">
+    <figure>
+      <img src="images/chiasma-01.jpg" style="--r: 1350 / 1800" alt="Front view of the bamboo shell above a stone wall" loading="lazy">
+    </figure>
+
+    <figure>
+      <img src="images/chiasma-02.jpg" style="--r: 1350 / 1800" alt="The river beside the site" loading="lazy">
+    </figure>
+    </div>
+
+    <figure>
+      <img src="images/chiasma-03.jpg" style="--r: 1567 / 1045" alt="A saddle-shaped bamboo lattice held by two posts in front of a concrete wall" loading="lazy">
+    </figure>
+
+    <figure>
+      <img src="images/chiasma-04.jpg" style="--r: 2200 / 1467" alt="The bamboo lattice with the river and mountains beyond" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<section id="loose-collective">
+  <aside>
+    <h2>A Loose Collective for Circular Timber Practices</h2>
+    <p>2025</p>
+    <p>Street furniture, felled street trees</p>
+    <p>Competition proposal, unbuilt</p>
+    <p>Digi Fab Award 2025, Excellence Award</p>
+    <p class="label">In Collaboration with:</p>
+    <p>Tetsuki Nakakura</p>
+    <p>Tomohiro Hori</p>
+  </aside>
+  <div>
+    <figure>
+      <img src="images/loose-collective-01.jpg" style="--r: 2200 / 1465" alt="Rendering of log structures bound by timber rings on a tree-lined street" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<section id="regulated-irregularity">
+  <aside>
+    <h2>Regulated Irregularity</h2>
+    <p>2025</p>
+    <p>Concrete, abandoned mineral materials</p>
+    <p>The Red Dot School, Sagi Island</p>
+    <p class="label">In Collaboration with:</p>
+    <p>Rae</p>
+    <p>Chloe</p>
+    <p>Kata</p>
+  </aside>
+  <div>
+    <figure>
+      <img src="images/regulated-irregularity-01.jpg" style="--r: 2048 / 1366" alt="Concrete blocks cast with found stones, beside the panels of their mould" loading="lazy">
+    </figure>
+
+    <figure>
+      <img src="images/regulated-irregularity-02.jpg" style="--r: 2200 / 1465" alt="A block still in its wooden mould in a sunlit gymnasium" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<section id="riverside">
+  <aside>
+    <h2>Riverside Happenings,</h2>
+    <p>2025</p>
+    <p>Graduation project</p>
+    <p>Tama River, Maruko Bridge, Tokyo</p>
+  </aside>
+  <div>
+    <figure>
+      <img src="images/riverside-01.jpg" style="--r: 2200 / 1572" alt="Model of a stepped riverbank built of concrete blocks, with orange figures" loading="lazy">
+    </figure>
+
+    <figure>
+      <img src="images/riverside-02.jpg" style="--r: 2200 / 1238" alt="Close view of the model with orange figures and a stair" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<section id="profile">
+  <aside>
+    <h2>Profile</h2>
+    <img src="images/profile.jpg" style="--r: 1120 / 840" alt="Kodai Nakagawa speaking with a microphone" loading="lazy">
+    <p class="label">Contact:</p>
+    <p><a id="mail" href="#profile">Email</a></p>
+    <p><a href="https://www.instagram.com/kodai.nakagawa/" target="_blank" rel="noopener">Instagram</a></p>
+  </aside>
+  <div class="profile">
+  <p>Kodai Nakagawa is an architectural designer who reconstructs geometry as physical structures, built by hand from real materials. He is a master's student in the Tachi Laboratory, Department of Architecture, Graduate School of Engineering, the University of Tokyo. Using stainless-steel wire rope and a minimal set of joints, he builds models that explore conformal mapping and topology, from minimal and non-orientable surfaces to a one-meter Poincaré-ball model of a hyperbolic honeycomb. His works have been presented at Bridges, the annual conference on mathematics and the arts, in Halifax (2023) and Galway (2026), and exhibited in the Connecting Artifacts series in Tokyo. With a background in architecture and landscape design, he is also interested in material circulation, designing with leftover concrete, felled street trees, and other resources. His awards include the University of Tokyo Faculty of Engineering Dean's Award and the Digi Fab Award 2025 Excellence Award.</p>
+  <p lang="ja">中川功大は実際の材料を用いて幾何学を再構成する建築デザイナーである。東京大学大学院工学系研究科建築学専攻修士課程、舘研究室に在籍。ステンレス製ワイヤロープと最小限の種類の金具を用いて、等角写像やトポロジーを探究する模型を制作し、その対象は極小曲面や向き付け不可能曲面から、双曲テセレーションを表現した直径1mのポアンカレ球模型にまで及ぶ。作品は、数学とアートの国際会議Bridges（ハリファックス、2023年／ゴールウェイ、2026年）で発表されたほか、東京で開催されている「つながるかたち」展シリーズでも展示されている。建築とランドスケープのデザインを学んだ経験から、残コン（余剰の生コンクリート）や伐採された街路樹などの資源を用いた設計を通じて、材料循環にも関心を持つ。主な受賞に、東京大学工学部長賞、Digi Fab Award 2025 優秀賞。</p>
+  </div>
+</section>
+</main>
+
+<script>
+/* メールアドレスは、自動収集を避けるため、ページの文字には出さず、ここで組み立てる */
+document.getElementById("mail").href = "mailto:" + ["kodai", "nakagawa", "arch"].join(".") + "\u0040" + "gmail.com";
+</script>
+</body>
+</html>
